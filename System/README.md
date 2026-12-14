@@ -7,7 +7,7 @@ Version: 0.0.1
 The class of systems, i.e., systems virtually isolated from the environment, whose behaviour and interactions with the environment are modeled. Systems can be connected to other systems. Connected systems interact in some ways. Systems can also have subsystems. Properties of subsystems somehow contribute to the properties of the supersystem.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4SYST/System/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4SYST/System/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4SYST/blob/master/System/doc/spec.md)
 
