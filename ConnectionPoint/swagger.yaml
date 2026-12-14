@@ -1,52 +1,101 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ConnectionPoint: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4SYST/ConnectionPoint/model.yaml#/ConnectionPoint"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4SYST/ConnectionPoint/swagger.yaml
 info:
-  description:  |
-    The class of connection points of systems, at which they may be connected to other systems. This class qualifies properties s4syst:connectsSystem and s4syst:connectedThrough. A connection point belongs to exactly one system. Any system connected through a connection is connected at one of its connection points to the connection. The system of a connection point that is connected through a connection is itself connected through the connection.
   title: ConnectionPoint
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ConnectionPoint
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4SYST/ConnectionPoint/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4SYST/ConnectionPoint/examples/example-normalized.jsonld"
+  description: The class of connection points of systems, at which they may be connected to other systems. This class qualifies properties s4syst:connectsSystem and s4syst:connectedThrough. A connection point belongs to exactly one system. Any system connected through a connection is connected at one of its connection points to the connection. The system of a connection point that is connected through a connection is itself connected through the connection.
+  version: 0.0.1
+externalDocs:
+  description: ConnectionPoint data model
+  url: https://github.com/smart-data-models/dataModel.S4SYST/tree/master/ConnectionPoint
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getConnectionPointEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ConnectionPoint
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ConnectionPoint'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4SYST/ConnectionPoint/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ConnectionPoint:2dd833b5-50e6-4add-bd18-2db38678242c
+                    type: ConnectionPoint
+                    connectionPointOf: urn:ngsi-ld:ConnectionPoint:7e2ece1a-1826-4d62-99a3-cbbcbbb09952
+                    dateCreated: '2023-01-26T00:56:08Z'
+                    dateModified: '2023-01-26T13:31:57Z'
+                    source: Import
+                    name: ConnectionPoint
+                    alternateName: ConnectionPoint type 2
+                    description: ConnectionPoint of limited ConnectionPoint types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4SYST/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4SYST/ConnectionPoint/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ConnectionPoint:20eee2b1-a7c5-4043-9e98-57c6665ce1fe
+                    type: ConnectionPoint
+                    connectionPointOf:
+                      type: Relationship
+                      object: urn:ngsi-ld:ConnectionPoint:85945672-ee4a-47db-9081-163a2b78bf11
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T18:06:37Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-25T20:09:45Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: ConnectionPoint
+                    alternateName:
+                      type: Property
+                      value: ConnectionPoint type 2
+                    description:
+                      type: Property
+                      value: ConnectionPoint of limited ConnectionPoint types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4SYST/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    ConnectionPoint:
+      $ref: https://smart-data-models.github.io/dataModel.S4SYST/ConnectionPoint/model.yaml#/ConnectionPoint
