@@ -1,52 +1,105 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Connection: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4SYST/Connection/model.yaml#/Connection"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4SYST/Connection/swagger.yaml
 info:
-  description:  |
-    The class of connections between systems. This class qualifies property s4syst:connectedTo. A connection describes potential interactions between systems. Any two connected systems are connected through a connection. A connection can connect more than two systems at the same time.
   title: Connection
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Connection
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4SYST/Connection/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4SYST/Connection/examples/example-normalized.jsonld"
+  description: The class of connections between systems. This class qualifies property s4syst:connectedTo. A connection describes potential interactions between systems. Any two connected systems are connected through a connection. A connection can connect more than two systems at the same time.
+  version: 0.0.1
+externalDocs:
+  description: Connection data model
+  url: https://github.com/smart-data-models/dataModel.S4SYST/tree/master/Connection
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getConnectionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Connection
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Connection'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4SYST/Connection/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Connection:6a4ae3aa-48e9-45d1-ac6c-c93e8825b6ec
+                    type: Connection
+                    connectsSystem: urn:ngsi-ld:System:45734c92-e21f-495a-a46a-9ef121d9a869
+                    connectsSystemAt: urn:ngsi-ld:ConnectionPoint:d2a5d0d6-5058-4cbb-b516-ce21718bec14
+                    dateCreated: '2023-01-25T19:06:28Z'
+                    dateModified: '2023-01-26T05:43:50Z'
+                    source: Import
+                    name: Connection
+                    alternateName: Connection type 2
+                    description: Connection of limited Connection types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4SYST/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4SYST/Connection/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Connection:c37d35d0-1f89-4b28-9fb9-9f4f88735458
+                    type: Connection
+                    connectsSystem:
+                      type: Relationship
+                      object: urn:ngsi-ld:System:691d20a8-e4d3-4963-a6a1-037bc00c2931
+                    connectsSystemAt:
+                      type: Relationship
+                      object: urn:ngsi-ld:ConnectionPoint:c9dd8efc-10f9-431c-9b38-54fe367ae838
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T07:06:51Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-25T20:51:18Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: Connection
+                    alternateName:
+                      type: Property
+                      value: Connection type 2
+                    description:
+                      type: Property
+                      value: Connection of limited Connection types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4SYST/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Connection:
+      $ref: https://smart-data-models.github.io/dataModel.S4SYST/Connection/model.yaml#/Connection

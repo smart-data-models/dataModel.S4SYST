@@ -1,52 +1,105 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    System: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4SYST/System/model.yaml#/System"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4SYST/System/swagger.yaml
 info:
-  description:  |
-    The class of systems, i.e., systems virtually isolated from the environment, whose behaviour and interactions with the environment are modeled. Systems can be connected to other systems. Connected systems interact in some ways. Systems can also have subsystems. Properties of subsystems somehow contribute to the properties of the supersystem.
   title: System
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - System
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4SYST/System/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4SYST/System/examples/example-normalized.jsonld"
+  description: The class of systems, i.e., systems virtually isolated from the environment, whose behaviour and interactions with the environment are modeled. Systems can be connected to other systems. Connected systems interact in some ways. Systems can also have subsystems. Properties of subsystems somehow contribute to the properties of the supersystem.
+  version: 0.0.1
+externalDocs:
+  description: System data model
+  url: https://github.com/smart-data-models/dataModel.S4SYST/tree/master/System
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSystemEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - System
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/System'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4SYST/System/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:System:e993914d-080d-4fba-9b99-58c9a594bb60
+                    type: System
+                    purpose: cooling
+                    dateCreated: '2023-01-26T11:42:16Z'
+                    dateModified: '2023-01-25T17:00:09Z'
+                    source: Import
+                    name: System
+                    alternateName: System type 2
+                    description: System of limited System types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4SYST/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4SYST/System/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:System:dc9a83cc-5749-427b-be1b-409748987f3d
+                    type: System
+                    purpose:
+                      type: Property
+                      value: cooling
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2023-01-26T05:47:02Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2023-01-26T03:10:57Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: System
+                    alternateName:
+                      type: Property
+                      value: System type 2
+                    description:
+                      type: Property
+                      value: System of limited System types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4SYST/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    System:
+      $ref: https://smart-data-models.github.io/dataModel.S4SYST/System/model.yaml#/System

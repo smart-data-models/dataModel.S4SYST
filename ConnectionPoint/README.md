@@ -7,7 +7,7 @@ Version: 0.0.1
 The class of connection points of systems, at which they may be connected to other systems. This class qualifies properties s4syst:connectsSystem and s4syst:connectedThrough. A connection point belongs to exactly one system. Any system connected through a connection is connected at one of its connection points to the connection. The system of a connection point that is connected through a connection is itself connected through the connection.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4SYST/ConnectionPoint/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4SYST/ConnectionPoint/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4SYST/blob/master/ConnectionPoint/doc/spec.md)
 
