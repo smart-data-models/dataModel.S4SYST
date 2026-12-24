@@ -1,5 +1,5 @@
 [![Smart Data Models](https://smartdatamodels.org/wp-content/uploads/2022/01/SmartDataModels_logo.png "Logo")](https://smartdatamodels.org)
-# ConnectionPoint
+# ConnectionPoint
 Version: 0.0.1
 
 ## Description 
@@ -22,6 +22,8 @@ Link alla [specifica](https://github.com/smart-data-models/dataModel.S4SYST/blob
 [仕様へのリンク](https://github.com/smart-data-models/dataModel.S4SYST/blob/master/ConnectionPoint/doc/spec_JA.md)
 
 [链接到规范](https://github.com/smart-data-models/dataModel.S4SYST/blob/master/ConnectionPoint/doc/spec_ZH.md)
+
+[사양 링크](https://github.com/smart-data-models/dataModel.S4SYST/blob/master/ConnectionPoint/doc/spec_KO.md)
 ### Examples
 
 Link to the [example](https://smart-data-models.github.io/dataModel.S4SYST/ConnectionPoint/examples/example.json) (keyvalues) for NGSI v2
@@ -56,3 +58,9 @@ Link to the [PostgreSQL schema](https://github.com/smart-data-models/dataModel.S
  If you wish to develop your own data model you can start from [contribution manual](https://bit.ly/contribution_manual). Several services have been developed to help with: 
  - [Test data model repository](https://smartdatamodels.org/index.php/data-models-contribution-api/) including the schema and example payloads, etc
  - [Generate PostgreSQL schema](https://smartdatamodels.org/index.php/sql-service/) to help create a table, create type, etc
+
+### Stay up to date
+
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.
